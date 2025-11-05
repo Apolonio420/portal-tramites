@@ -1,0 +1,6 @@
+{
+  "buildCommand": "PRISMA_ENGINES_CHECKSUM_IGNORE_MISSING=1 prisma generate && PRISMA_ENGINES_CHECKSUM_IGNORE_MISSING=1 next build",
+  "env": {
+    "PRISMA_ENGINES_CHECKSUM_IGNORE_MISSING": "1"
+  }
+}

@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+  engineType = "wasm"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Afiliado {
+  dni               String    @id
+  nombre            String?
+  apellido          String?
+  telefono          String?
+  email             String?
+  otp_code          String?
+  otp_expires_at    DateTime?
+  otp_verified_at   DateTime?
+  created_at        DateTime  @default(now())
+  updated_at        DateTime  @updatedAt
+
+  reclamos Reclamo[]
+
+  @@map("afiliados")
+}
+
+model Reclamo {
+  id              String   @id @default(cuid())
+  dni             String
+  categoria       String
+  subcategoria    String
+  subsubcategoria String?
+  detalle         Json
+  estado          String   @default("nuevo")
+  prioridad       String   @default("normal")
+  reiteraciones   Int      @default(0)
+  observaciones   String?
+  created_at      DateTime @default(now())
+  updated_at      DateTime @updatedAt
+
+  afiliado     Afiliado             @relation(fields: [dni], references: [dni])
+  seguimientos SeguimientoReclamo[]
+
+  @@map("reclamos")
+}
+
+model SeguimientoReclamo {
+  id              String   @id @default(cuid())
+  reclamo_id      String
+  estado_anterior String?
+  estado_nuevo    String
+  comentario      String?
+  tipo            String   @default("sistema")
+  created_at      DateTime @default(now())
+
+  reclamo Reclamo @relation(fields: [reclamo_id], references: [id])
+
+  @@map("seguimiento_reclamos")
+}
+
+model DatosValidados {
+  id         String   @id @default(cuid())
+  dni        String   @unique
+  nombre     String?
+  apellido   String?
+  telefono   String?
+  email      String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@map("datos_validados")
+}
